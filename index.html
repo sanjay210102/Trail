@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talking Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Talking Notes</h1>
+        <p>Write notes and have them read out loud.</p>
+      </header>
+
+      <form id="note-form" class="note-form">
+        <label for="note-input">New note</label>
+        <textarea
+          id="note-input"
+          name="note"
+          rows="4"
+          maxlength="500"
+          placeholder="Write something you want to save and hear..."
+          required
+        ></textarea>
+        <button type="submit">Add Note</button>
+      </form>
+
+      <section>
+        <h2>Your Notes</h2>
+        <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="note-template">
+      <li class="note-item">
+        <p class="note-text"></p>
+        <div class="actions">
+          <button type="button" data-action="speak">Speak</button>
+          <button type="button" data-action="edit">Edit</button>
+          <button type="button" data-action="delete" class="danger">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
